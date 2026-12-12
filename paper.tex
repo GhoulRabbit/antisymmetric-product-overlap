@@ -1,0 +1,509 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SEP}{\operatorname{Sep}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\WH}{\mathcal W}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\TT}{\mathsf T}
+\hypersetup{pdftitle={The regularized product overlap of the antisymmetric projector},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The regularized product overlap\\ of the antisymmetric projector\par}
+\vspace{5pt}
+{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+The largest product expectation of the antisymmetric projector on $2m$ copies in local dimension $d$ is $((d-1)/(2d))^m$. This gives the regularized maximum output operator norm of the Werner--Holevo channel and the regularized relative entropy of entanglement of the antisymmetric state. We prove that the same exponential rate governs the largest amplification of an arbitrary positive bipartite test, even when the auxiliary dimensions grow without restriction. In particular the regularized relative entropy of entanglement of the antisymmetric state adds to that of any other state. The proof selects a block by finite Ramsey theory, decomposes the testing vectors by postselection, and uses random phases on a complex Hadamard matrix. A general theorem identifies the amplification rate of any positive bipartite operator through the regularized generalized robustness of its local filters.
+
+\section{A repeated test of antisymmetry}
+
+Alice and Bob separately prepare $n$ systems of dimension $d$. Their two preparations must be independent, but each party may entangle all the systems in that party's laboratory. On each corresponding pair the referee tests for antisymmetry. The probability that every test accepts can be much higher than the product of the one-pair probabilities. We determine its exponential rate and its exact value at every even length.
+
+For a positive operator $T$ on $A\otimes B$ put
+\[
+ h(T)=\max_{\norm{x}=\norm{y}=1}\ip{x\otimes y}{T(x\otimes y)} .
+\]
+This is also the maximum against separable states. All Hilbert spaces are finite-dimensional and complex. Tensor products of tests are grouped by laboratory. Let $F$ be the swap on $\C^d\otimes\C^d$, $d\ge2$. Write
+\[
+ P=\frac{I-F}{2},\qquad c=\frac{d-1}{2d},\qquad
+ h_n=h(P^{\otimes n}),\qquad h_0=1 .
+\]
+On one pair the acceptance probability is $(1-|\ip{x}{y}|^2)/2$, with maximum $1/2$. On two pairs take the same Bell vector
+$\omega=d^{-1/2}\sum_i\ket{i}\otimes\ket{i}$ in each laboratory. The expectations of the two individual swaps are both $1/d$ and that of the full swap is one. Thus the probability is $c$. For $d>2$ this exceeds $1/4$.
+
+\begin{theorem}\label{values}
+For every $d\ge2$,
+\begin{align}
+ h_{2m}&=c^m\qquad (m\ge0),\label{even}\\
+ \lim_{n\to\infty}h_n^{1/n}&=\sqrt c,\qquad
+ h_n\le c^{n/2}\quad(n\ge1).\label{limit}
+\end{align}
+\end{theorem}
+
+The main point is a uniform estimate with an auxiliary test. Define
+\begin{equation}\label{amp}
+ Z(T)=\sup_{A',B',L}\frac{h(T\otimes L)}{h(L)},\qquad
+ Z_n(T)=Z(T^{\otimes n}).
+\end{equation}
+Here $0\ne L\ge0$ acts on $A'\otimes B'$, and $A',B'$ range independently over all finite dimensions. We take $Z_0(T)=1$. Any nonzero positive operator has positive product overlap, as can be seen on a product basis. For $\norm{\cdot}_\infty$ the operator norm,
+\begin{equation}\label{triv}
+ h(T)\le Z(T)\le\norm{T}_\infty,\qquad
+ Z(T\otimes K)\le Z(T)Z(K).
+\end{equation}
+The first upper bound follows by replacing $T$ by a multiple of the identity and tracing out its systems. For the second, apply the definition first with $K\otimes L$ as the auxiliary test and then with $L$. Write
+\[
+ Z_\infty(T)=\lim_{n\to\infty} Z_n(T)^{1/n},\qquad
+ h_\infty(T)=\lim_{n\to\infty} h(T^{\otimes n})^{1/n}.
+\]
+These limits exist by submultiplicativity and supermultiplicativity, respectively. In particular, $h(T^{\otimes n})\le h_\infty(T)^n$ for each $n$.
+
+\begin{theorem}\label{unif}
+One has $Z_\infty(P)=h_\infty(P)=\sqrt c$. In particular there are numbers $b_n\ge1$ depending only on $n,d$, with $\log b_n=o(n)$, such that
+\begin{equation}\label{unifbound}
+ h(P^{\otimes n}\otimes L)\le b_n c^{n/2}h(L)
+\end{equation}
+for every positive bipartite $L$.
+\end{theorem}
+
+Theorem~\ref{values} follows immediately. Indeed $h_{2m}\ge c^m$ by pairing, while $h_\infty(P)\le Z_\infty(P)$. At odd lengths the bounds here give
+\begin{equation}\label{odd}
+ \tfrac12 c^m\le h_{2m+1}\le\sqrt c\, c^m .
+\end{equation}
+For $d>2$ the two endpoints of this interval differ. Whether the lower endpoint is attained for all odd lengths in all dimensions remains open here.
+
+\subsection{Two consequences}
+
+The Werner--Holevo channel on $d$ by $d$ matrices and the antisymmetric state are
+\[
+ \WH_d(X)=\frac{(\tr X)I-X^\TT}{d-1},\qquad
+ \alpha_d=\frac{P}{\binom d2},
+\]
+where the superscript $\TT$ denotes transpose. For a channel $\mathcal N$ define
+$\nu_\infty(\mathcal N)=\max_{\rho}\norm{\mathcal N(\rho)}_\infty$ over input states, and use an overline for the limit of the $n$th root on tensor powers. For a state $\rho$, write $\ER(\rho)$ for the relative entropy distance to separable states in bits, and $\ER^\infty(\rho)$ for the limit per copy.
+
+\begin{corollary}\label{consequences}
+For every $m\ge1$ and every bipartite state $\rho$ and channel $\mathcal N$,
+\begin{align}
+ \nu_\infty(\WH_d^{\otimes 2m})&=\left(\frac{2}{d(d-1)}\right)^m,\label{ch}\\
+ \overline{\nu}_\infty(\WH_d\otimes\mathcal N)
+   &=\sqrt{\frac{2}{d(d-1)}}\,\overline{\nu}_\infty(\mathcal N),\label{chstrong}\\
+ \ER(\alpha_d^{\otimes 2m})&=m\log_2\frac{2d}{d-1},\label{ren}\\
+ \ER^\infty(\alpha_d\otimes\rho)
+   &=\frac12\log_2\frac{2d}{d-1}+\ER^\infty(\rho).\label{restrong}
+\end{align}
+\end{corollary}
+The channel assertion uses the Choi matrix. The entropy assertion involves a further step. The part of a separable state selected by the antisymmetric test can be entangled across the remaining cut. We prove that a separable state dominates this part after scaling by $Z_n(P)$, uniformly in the remaining systems.
+
+\subsection{Background and the obstruction to iteration}
+
+The two-copy example is the starting point of the counterexample of Werner and Holevo \cite{wh} for the multiplicativity of output norms. Vollbrecht and Werner \cite{vw} studied the corresponding failure of additivity for relative entropy. See also Zhu, Chen and Hayashi \cite{zch} for antisymmetric projectors, and Rubboli and Tomamichel \cite{rt} for a verification of the separable optimizer and an extension to other quantum relative entropies. Christandl, Schuch and Winter \cite[Corollary~3 and Section~V]{csw} obtained exponential decay of $h_n$ and the bound $\ER^\infty(\alpha_d)\ge\frac12\log_2(4/3)$. Montanaro \cite[Section~1.1]{mont} discussed this example in connection with weak multiplicativity.
+
+Recent preprints of Wang give the exact values for every power in dimension three \cite{wang3} and in every dimension through the tenth power and at the twelfth, with additional results for large dimensions \cite{wang}. The latter preprint identifies the unrestricted tensor-power problem explicitly. A related work \cite{wangamp} bounds the amplification of one test by another in terms of the Schmidt ranks of the testing vectors. Our results concern the exponential rate with unrestricted ranks and the exact even powers. In the relative entropy problem the comparison class throughout is separable states. Entanglement of formation and the operational cost of preparing a state are different quantities.
+
+A two-copy inequality for product vectors does not iterate directly. After a block is set aside the remaining vectors can still carry correlations with that block. For instance $Z(P)\ge h_2/h_1=2c$, which exceeds $\sqrt c$ if $d>2$. The proof uses a two-site estimate with a hypothesis on a reduced density matrix. We find long blocks where it is possible to impose this hypothesis on each summand of a short decomposition. The summands need not be orthogonal. Even the cross terms must be controlled.
+
+\section{A formula for amplification}
+
+Let $\D(A)$ denote the state space on $A$ and let $\SEP_+(A:B)$ be the cone of finite sums of positive product operators. Its trace-one base $\SEP(A:B)$ is compact. For $M\ge0$ put
+\begin{equation}\label{gamma}
+ G(M)=\min\{\tr S:S\in\SEP_+(A:B),\ S\ge M\}.
+\end{equation}
+On states this is one plus the generalized robustness of entanglement \cite{steiner}. Indeed, if $\tr S=1+t$, the positive difference $S-M$ has trace $t$ and may be viewed as the added noise. The function $G$ is homogeneous, dominates the trace, and is submultiplicative under grouped tensor products by taking products of majorants. Define
+\[
+ G_\infty(M)=\lim_{r\to\infty}G(M^{\otimes r})^{1/r}.
+\]
+For $\rho\in\D(A)$ and $\sigma\in\D(B)$ let
+\begin{equation}\label{filter}
+ T[\rho,\sigma]=(\sqrt\rho\otimes\sqrt\sigma)T(\sqrt\rho\otimes\sqrt\sigma).
+\end{equation}
+All these definitions allow singular inputs. Put
+\[
+ C_r(T)=\max_{\rho,\sigma}G\big(T[\rho,\sigma]^{\otimes r}\big).
+\]
+In $C_r(T)$ the filters are states on one copy, used identically $r$ times.
+
+\begin{theorem}\label{any}
+Every positive bipartite operator $T$ satisfies
+\begin{equation}\label{formula}
+ Z_\infty(T)=\inf_{r\ge1} C_r(T)^{1/r}
+       =\max_{\rho,\sigma}G_\infty\big(T[\rho,\sigma]\big).
+\end{equation}
+In particular, an upper bound on $C_r(T)$ at any one length $r$ gives an upper bound on the amplification rate.
+\end{theorem}
+
+For the antisymmetric projector we will use $r=2$. The distinction between $C_r(T)$ and $Z_r(T)$ is important. The definition of $Z_r(T)$ allows filters that entangle the $r$ sites of each party. We first give the exact finite-dimensional duality which makes this distinction precise.
+
+\subsection{Local filters and positive auxiliary tests}
+
+\begin{lemma}\label{dual}
+For all positive $M$ and $T$ one has
+\begin{align}
+ G(M)&=\max\{\tr(MQ):Q\ge0,\ h(Q)\le1\},\label{gdual}\\
+ Z(T)&=\max_{\rho,\sigma}G(T[\rho,\sigma]).\label{zdual}
+\end{align}
+\end{lemma}
+\begin{proof}
+The maximum in \eqref{gdual} is at most the minimum in \eqref{gamma} by testing a feasible $Q$ on a separable majorant. The feasible $Q$ form a compact set, since each diagonal entry in a product basis is at most one and $Q\ge0$. For the reverse inequality take $0<t<G(M)$. The closed convex set
+\[
+ \{t\omega-H:\omega\in\SEP(A:B),\ H\ge0\}
+\]
+excludes $M$. It is closed by compactness of its first summand. A strictly separating Hermitian functional has a positive coefficient $Q$, since its supremum on the negative cone must be finite. Thus $\tr(QM)>t h(Q)$, and division by $h(Q)>0$ proves the claim on letting $t$ increase to $G(M)$. The zero case is immediate. In particular $G$ is continuous by the compact maximum formula.
+
+For \eqref{zdual}, represent a unit vector $x\in A\otimes A'$ by its coefficient matrix $X:A'\to A$ in fixed product bases, and $y\in B\otimes B'$ by $Y:B'\to B$. With factors grouped in the indicated order,
+\begin{equation}\label{matrix}
+ \ip{x\otimes y}{(T\otimes L)(x\otimes y)}
+     =\tr\big[T(X\otimes Y)L^\TT(X\otimes Y)^*\big].
+\end{equation}
+The transpose is on the entire auxiliary system. Put $\rho=XX^*$ and $\sigma=YY^*$. Write $X=\sqrt\rho\,U$ and $Y=\sqrt\sigma\,V$ with $U,V$ contractions. The positive operator
+\[
+ Q=(U\otimes V)L^\TT(U\otimes V)^*
+\]
+satisfies $h(Q)\le h(L)$ by testing on product vectors, as conjugation of a product vector preserves its norm and product form. Using \eqref{gdual} in \eqref{matrix} gives the upper bound. Conversely choose $X=\sqrt\rho$, $Y=\sqrt\sigma$ and $L=Q^\TT$ with $Q$ maximizing \eqref{gdual} for the filtered operator. This gives the reverse bound whenever the maximum is positive, which suffices. Compactness and continuity give the asserted maxima.
+\end{proof}
+
+We shall use the following consequence with unnormalized $x,y$. If
+\[
+ XX^*\le a\rho,\qquad YY^*\le b\sigma,\qquad a,b\ge0,
+\]
+then
+\begin{equation}\label{local}
+ \ip{x\otimes y}{(T\otimes L)(x\otimes y)}
+ \le ab\,G(T[\rho,\sigma])h(L).
+\end{equation}
+In fact $X=\sqrt a\sqrt\rho\,U$ with $U$ contractive, using the inverse on the support of $\rho$, and likewise for $Y$. This also proves \eqref{local} at the boundary, interpreting a vector of zero norm as zero.
+
+\section{Selecting and decomposing a block}
+
+The next two arguments are independent of the test. First we select a block on which the two local reduced states are nearly invariant under permutations. Then we use a symmetric purification to replace approximate invariance by an exact operator inequality. We will only need a polynomial factor in the block length. No bound on the number of unused sites will enter the exponent.
+
+\begin{lemma}[Selection]\label{sel}
+Fix local dimensions $a,b$, a length $r$ and $\epsilon>0$. For all sufficiently large $n$, given any two states on $(\C^a)^{\otimes n}$ and $(\C^b)^{\otimes n}$, there is a common set of $r$ sites such that each reduced state differs from its permutation average in operator norm by at most $\epsilon$.
+\end{lemma}
+\begin{proof}
+The case $r=1$ is immediate. We give details for $r\ge2$, since homogeneity on increasing lists of sites need not say directly what happens when a list is reversed.
+
+Choose an integer $m$ and $\delta>0$ to be specified. Color each increasing $r$-tuple of sites by the cells containing its two reduced states in finite partitions of trace-norm diameter at most $\delta$. Also color pairs by the same rule at length two. By two applications of the finite Ramsey theorem \cite{ramsey}, when $n$ is sufficiently large there is a set of $(r+1)m$ sites homogeneous for both colorings. First choose a homogeneous set for the coloring of $r$-tuples large enough for the pair selection. In this set use $r+1$ successive blocks $B_1,\ldots,B_{r+1}$ of $m$ sites each.
+
+We now work with either state, writing $\langle R\rangle$ for its expectation of $R$. For any one-site Hermitian contraction $D$ let
+\[
+ D[j]=\frac1m\sum_{s\in B_j} D_s ,
+\]
+where $D_s$ acts at $s$. For distinct blocks one has
+\begin{equation}\label{near}
+ \big\langle (D[i]-D[j])^2\big\rangle\le 4/m+2\delta .
+\end{equation}
+Indeed all the expectations $\langle D_sD_t\rangle$ for distinct sites differ by at most $\delta$. In the two squares the diagonal terms contribute at most $2/m$. If $v$ is the minimum off-diagonal expectation, their off-diagonal terms together contribute at most $2(1-1/m)(v+\delta)$, and the cross term is at most $-2v$. Use $v\ge-1$ to obtain \eqref{near}.
+
+For Hermitian contractions $D_1,\ldots,D_r$ consider
+$\langle D_1[1]\cdots D_r[r]\rangle$. Moving one observable to an unoccupied block changes this expectation by at most
+$\sqrt{4/m+2\delta}$ by Cauchy--Schwarz, since the other blocks give a commuting product of norm at most one. A transposition takes three moves using the spare block. At most $r-1$ transpositions suffice for any permutation. Each expectation before and after permutation is an average over increasing lists with the specified observable at each position. By homogeneity it differs by at most $\delta$ from the corresponding expectation in a fixed increasing $r$-tuple. The change there under permutation is therefore bounded by
+\[
+ 2\delta+3r\sqrt{4/m+2\delta}.
+\]
+To pass to operator norm, take on each site a Hilbert--Schmidt orthonormal real basis of Hermitian matrices. Each has operator norm at most one. The products form a Hilbert--Schmidt orthonormal basis on the $r$ sites, so the Hilbert--Schmidt norm of the difference is at most the last display times $\max(a,b)^r$. Take $m$ large and $\delta$ small to make this at most $\epsilon$. Averaging over permutations gives the assertion for both states.
+\end{proof}
+
+\begin{lemma}[Decomposition]\label{decomp}
+Let $x$ be a unit vector on $(\C^a)^{\otimes r}\otimes K$. Let its reduced state $R$ on the first $r$ sites differ from its permutation average by at most $a^{-r}$ in operator norm. Put
+\[
+ D_a(r)=\binom{r+a^2-1}{a^2-1},\qquad
+ B_a(r)=(D_a(r)+1)(D_a(r)+2).
+\]
+There is a decomposition $x=\sum_j x_j$, states $\rho_j$ on $\C^a$ and numbers $a_j\ge0$ such that
+\begin{equation}\label{sum}
+ \tr_K\pr{x_j}\le a_j\,\rho_j^{\otimes r},
+ \qquad
+ \left(\sum_j\sqrt{a_j}\right)^2\le B_a(r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\bar R$ be the permutation average. We use the symmetric purification underlying the postselection technique of Christandl, König and Renner \cite{ckr}. Vectorize $\sqrt{\bar R}$ in the tensor-product basis, pairing each site with a copy. This is a unit vector in $\Sym^r(\C^a\otimes\C^a)$, because permutation matrices are real and commute with $\sqrt{\bar R}$. The rank-one projector of that vector is bounded above by the projector onto this symmetric space. Haar averaging over a unit vector $v$ in $\C^a\otimes\C^a$ gives
+\[
+ \Pi_{\Sym^r}=D_a(r)\int \pr{v}^{\otimes r}\,dv .
+\]
+For example, the average commutes with the unitary group on the paired space and is supported on its irreducible symmetric power. The trace fixes the factor. Tracing out the copies and using the assumed approximation yields
+\[
+ R\le\bar R+a^{-r}I
+ \le D_a(r)\int \rho_v^{\otimes r}\,dv+(I/a)^{\otimes r},
+ \qquad \rho_v=\tr_2\pr v .
+\]
+The powers of Hermitian matrices lie in the real symmetric tensor power of a space of dimension $a^2$, hence in a real space of dimension $D_a(r)$. By compactness and Carathéodory's theorem there is a sum
+\[
+ R\le R_0=\sum_{j=1}^{J} R_j,\qquad
+ R_j=a_j\rho_j^{\otimes r},\quad J\le D_a(r)+2,\qquad
+ \sum_j a_j=D_a(r)+1 .
+\]
+Here we have kept the last identity term separate, so $R_0$ is invertible.
+
+For the coefficient matrix $X$ of $x$ we have $XX^*=R$. Define
+\begin{equation}\label{split}
+ X_j=R_j R_0^{-1}X .
+\end{equation}
+Then $\sum_j X_j=X$ and
+\[
+ X_jX_j^*\le R_jR_0^{-1}R_j\le R_j.
+\]
+For the last step conjugate the positive contraction $R_0^{-1/2}R_jR_0^{-1/2}$ and its square by $R_0^{1/2}$. Returning to vectors proves the first assertion of \eqref{sum}. The second follows from $(\sum_j\sqrt{a_j})^2\le J\sum_j a_j$.
+\end{proof}
+
+The distinction between a mixture and a sum of vectors in this step is essential. A decomposition of the reduced density operator alone would leave the action of the test on the purifying system uncontrolled. Formula \eqref{split} keeps every summand on the original purifying space.
+
+\section{The amplification rate}
+
+\begin{proof}[Proof of Theorem~\ref{any}]
+The zero operator is immediate. Fix $T\ne0$ with local dimensions $a,b$. The finite duality \eqref{zdual} shows that $C_r(T)\le Z_r(T)$ by taking the two filters on $r$ sites to be powers. To bound the rate in the reverse direction, fix $r$ first. We claim that for all $n$ above a threshold depending only on $a,b,r$,
+\begin{equation}\label{rec}
+ Z_n(T)\le B_a(r)B_b(r)\,C_r(T)Z_{n-r}(T).
+\end{equation}
+
+Take any positive auxiliary $L$ and unit product tester $x\otimes y$ for $T^{\otimes n}\otimes L$. Trace out the auxiliary systems locally. Apply Lemma~\ref{sel} with $\epsilon=\min(a^{-r},b^{-r})$ to the resulting two $n$-site states. Relabel the selected sites as the first $r$ in both laboratories. The tests at all $n$ sites are identical, so this common relabeling preserves the expectation. Put $K=T^{\otimes(n-r)}\otimes L$.
+
+Apply Lemma~\ref{decomp} separately to the two original vectors, regarding the remaining sites and the auxiliary system as their respective purifying spaces. Write
+\[
+ x=\sum_i x_i,\qquad y=\sum_j y_j,
+\]
+with reduced-state bounds $a_i\rho_i^{\otimes r}$ and $b_j\sigma_j^{\otimes r}$. By \eqref{local},
+\[
+ \norm{\big((T^{\otimes r})^{1/2}\otimes K^{1/2}\big)
+                 (x_i\otimes y_j)}^2
+ \le a_i b_j C_r(T)h(K).
+\]
+The tensor factors in this expression are identified by the same regrouping as in \eqref{matrix}. Taking the triangle inequality before squaring gives
+\begin{align*}
+ \ip{x\otimes y}{(T^{\otimes n}\otimes L)(x\otimes y)}
+ &\le \left(\sum_i\sqrt{a_i}\right)^2
+       \left(\sum_j\sqrt{b_j}\right)^2 C_r(T)h(K)\\
+ &\le B_a(r)B_b(r)\, C_r(T) Z_{n-r}(T) h(L).
+\end{align*}
+The threshold was independent of the auxiliary dimensions and the two vectors, proving \eqref{rec}.
+
+For fixed $r$, the recurrence can be iterated until fewer than the threshold number of sites remain. The finitely many remaining constants are bounded by \eqref{triv}. On taking $n$th roots and sending $n$ to infinity,
+\[
+ Z_\infty(T)\le \big(B_a(r)B_b(r) C_r(T)\big)^{1/r}.
+\]
+Now let $r$ tend to infinity. Both $B$ factors are polynomial in $r$ for fixed local dimensions. The sequence $C_r(T)$ is submultiplicative by submultiplicativity of $G$ at every fixed filter pair. Its root limit equals its root infimum, proving the first equality in \eqref{formula}. This order of limits removes all dependence on the Ramsey threshold.
+
+For the second equality, write $g_r(\rho,\sigma)=G(T[\rho,\sigma]^{\otimes r})^{1/r}$. These functions are continuous. Along $r=j!$ they decrease pointwise to $G_\infty(T[\rho,\sigma])$ by submultiplicativity. Likewise their maxima decrease to $\inf_r C_r(T)^{1/r}$. Take a convergent subsequence of maximizing filter pairs. For each fixed $k$, the value of $g_{k!}$ at the limit point is at least the limiting maxima, by monotonicity along the subsequence and continuity. Letting $k$ increase proves that this pair attains the claimed value. The reverse inequality is immediate.
+\end{proof}
+
+\section{A separable majorant on two sites}
+
+We now prove $C_2(P)\le c$. The operator used to dominate $P^{\otimes2}$ will depend on a basis in the first laboratory. A universal average over all bases can lose the constant even on a product filter. We choose the basis first and then average over a much smaller family.
+
+\begin{lemma}\label{frame}
+Fix any basis of $\C^d$ at each of the two sites, using the same basis in the two laboratories at any given site. There is a random vector $z\in\C^d\otimes\C^d$ such that, in these coordinates,
+\begin{align}
+ |z_{ij}|&=1,\qquad \E\pr z=I,\label{props}\\
+ \E\big(\pr z\otimes\pr z\big)&\ \ge\ \frac1c P^{\otimes2}.\label{frameineq}
+\end{align}
+The copies of $z$ are in the two different laboratories. In particular $\norm z=d$.
+\end{lemma}
+\begin{proof}
+Use indices $0,\ldots,d-1$. Take a uniform permutation $\tau$ of the row indices, and independent uniform phases $u_i,v_j$ among the third roots of unity, also independent of $\tau$. Set
+\begin{equation}\label{phases}
+ z_{ij}=u_i v_j\exp\big(2\pi\mathrm i\,\tau(i)j/d\big).
+\end{equation}
+Independent phases give \eqref{props}. In the second moment, averaging these phases separates the matrix into blocks indexed by an unordered multiset of two row indices and an unordered multiset of two column indices. Indeed the row and column multiplicities range from zero to two, and distinct multiplicities are distinct modulo three.
+
+The range of $P^{\otimes2}$ has one basis vector in each block with distinct rows $i,i'$ and distinct columns $j,j'$, and zero in the other blocks. In the coordinate order
+\[
+ (ij,i'j'),\quad(i'j',ij),\quad(ij',i'j),\quad(i'j,ij')
+\]
+this unit vector is $w=(1,1,-1,-1)/2$. In the same block $z\otimes z$ has coordinates $(s,s,t,t)$, where $s=z_{ij}z_{i'j'}$ and $t=z_{ij'}z_{i'j}$. For $j\ne j'$ the sum of all $d$th roots with exponents $a(j-j')$ over $a=0,\ldots,d-1$ is zero. Consequently
+\[
+ \E(s\bar t)=\frac1{d(d-1)}
+ \sum_{a\ne b}\exp\big(2\pi\mathrm i(a-b)(j-j')/d\big)
+ =-\frac1{d-1}.
+\]
+This number is real and $|s|=|t|=1$. The mean cross term of $s-t$ with $s+t$ vanishes. Thus $w$ is an eigenvector of the averaged block with eigenvalue
+\[
+             \E|s-t|^2=2+\frac{2}{d-1}=\frac1c .
+\]
+All other eigenvalues are nonnegative by positivity of the moment operator. This proves \eqref{frameineq}, including composite dimensions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unif}]
+Fix states $\rho,\sigma$ on the one-site systems in the two laboratories. At each of the two sites use an eigenbasis of $\rho$ in both laboratories. These simultaneous changes of basis preserve the swaps. Set $A=\sqrt\rho\otimes\sqrt\rho$ and $B=\sqrt\sigma\otimes\sqrt\sigma$ in the respective laboratories. Conjugating \eqref{frameineq} by $A\otimes B$ gives the separable majorant
+\begin{equation}\label{dom}
+ P[\rho,\sigma]^{\otimes2}
+ \le c\,\E\big(\pr{Az}\otimes\pr{Bz}\big).
+\end{equation}
+Since all entries of $z$ have modulus one and $A$ is diagonal, $\norm{Az}^2=(\tr\rho)^2=1$ for every outcome. The second laboratory may use an arbitrary $\sigma$, because $\E\norm{Bz}^2=\tr(B^2)=1$. Thus the trace on the right of \eqref{dom} is exactly $c$, giving $C_2(P)\le c$. By Theorem~\ref{any},
+\[
+       \sqrt c\le h_\infty(P)\le Z_\infty(P)
+                 \le \sqrt{C_2(P)}\le\sqrt c .
+\]
+The first inequality uses the Bell-pair test. Taking $b_n=Z_n(P)c^{-n/2}$ now proves \eqref{unifbound}, since the infimum of $Z_n(P)^{1/n}$ is $\sqrt c$.
+\end{proof}
+
+\subsection{Why the phases are chosen in an eigenbasis}
+
+Suppose $\rho=\sigma=\pr{e_1}$. Replacing the phase construction by $z=\sqrt d\,\operatorname{vec} U$ for Haar unitary $U$ would give
+\[
+ \E(\norm{Az}^2\norm{Bz}^2)=d^2\E|U_{11}|^4=\frac{2d}{d+1}.
+\]
+Here the fourth moment is the two-copy symmetric projection identity used in Lemma~\ref{decomp}. This factor would be raised to the number of pairs. The fixed moduli in \eqref{props} remove it. Without the block decomposition, however, a reduced state on two sites may have coherences in every product basis, and fixed moduli alone would not give the trace in \eqref{dom}.
+
+\section{Channels and relative entropy}
+
+\subsection{Two channels with the same overlap problem}
+
+For a channel $\mathcal N$, use its unnormalized Choi matrix
+\[
+ J(\mathcal N)=\sum_{i,j}\ket i\bra j\otimes\mathcal N(\ket i\bra j).
+\]
+Testing it on $x\otimes y$ gives the expectation of $\mathcal N(\pr{\bar x})$ on $y$. Since pure inputs suffice by convexity, $\nu_\infty(\mathcal N)=h(J(\mathcal N))$. In particular $J(\WH_d)=2P/(d-1)$ and the Choi matrix of a tensor product is the grouped tensor product of the two matrices. This proves \eqref{ch}. For any positive $L$,
+\begin{equation}\label{addprod}
+ h_n h(L^{\otimes n})\le h(P^{\otimes n}\otimes L^{\otimes n})
+        \le Z_n(P)h(L^{\otimes n}).
+\end{equation}
+The two extreme terms have the same root limit. Apply this to $J(\mathcal N)$ and rescale to get \eqref{chstrong}. Taking a trivial auxiliary channel gives the minimum output min-entropy per use of $\WH_d$ as
+$\tfrac12\log_2(d(d-1)/2)$.
+
+A second channel has input $\bigwedge^2\C^d$. It embeds this space in $\C^d\otimes\C^d$ and traces out one factor. Denote it by $\Lambda_d$. For a pure input the largest eigenvalue of the output is the squared largest Schmidt coefficient of the embedded vector. Thus
+\[
+ \nu_\infty(\Lambda_d^{\otimes n})
+ =\max_{\substack{\psi\in\operatorname{ran} P^{\otimes n}\\\norm{\psi}=1}}
+        \max_{\norm{x}=\norm{y}=1}|\ip{\psi}{x\otimes y}|^2=h_n .
+\]
+The last equality follows by maximizing first over $\psi$. For a general channel with Stinespring isometry $V$, the same argument represents its output norm as $h(VV^*)$ across output and environment. It follows from \eqref{addprod} that $\overline{\nu}_\infty(\Lambda_d\otimes\mathcal N)=\sqrt c\,\overline{\nu}_\infty(\mathcal N)$ as well. In the normalization of weak multiplicativity \cite{mont}, the largest exponent $\theta$ for which
+\[
+ \nu_\infty(\Lambda_d^{\otimes n})\le\nu_\infty(\Lambda_d)^{\theta n}
+ \quad\text{for all }n
+\]
+is exactly $\tfrac12\log_2(2d/(d-1))$. Every even power gives equality.
+
+\subsection{A bound after conditioning on antisymmetry}
+
+For a state $\xi$ on the $n$ pairs and additional systems $A',B'$, define the unnormalized operator on $A'B'$
+\[
+ Y(\xi)=\tr_{\rm pairs}\big[(P^{\otimes n}\otimes I)\xi(P^{\otimes n}\otimes I)\big].
+\]
+Its trace is the acceptance probability. The following inequality controls the residual state as well as this probability.
+
+\begin{lemma}\label{condition}
+If $\xi$ is separable across the two laboratories, there exists $\omega\in\SEP(A':B')$ such that
+\begin{equation}\label{order}
+ Y(\xi)\le Z_n(P)\omega .
+\end{equation}
+The constant is optimal when the auxiliary dimensions may vary.
+\end{lemma}
+\begin{proof}
+For $Q\ge0$ one has
+\[
+ \tr QY(\xi)=\tr[(P^{\otimes n}\otimes Q)\xi]
+       \le h(P^{\otimes n}\otimes Q)\le Z_n(P)h(Q).
+\]
+By \eqref{gdual} this says $G(Y(\xi))\le Z_n(P)$ and hence proves \eqref{order}. Conversely any uniform constant in \eqref{order} bounds the ratio in \eqref{amp} for every $Q$, by using a maximizing product state as $\xi$.
+\end{proof}
+
+\subsection{Separable relative entropies with an auxiliary state}
+
+Write $D(\rho\Vert S)=\tr\rho(\log_2\rho-\log_2 S)$ for a state $\rho$ and a positive operator $S$, with value $+\infty$ unless $\operatorname{supp}\rho\subseteq\operatorname{supp}S$. Then $\ER(\rho)=\inf_{\omega\in\SEP}D(\rho\Vert\omega)$. We give the argument for a class of divergences to make clear which properties are used. Let $\mathfrak D$ be a divergence nonnegative on pairs of states and vanishing on identical states. Require the following properties for a state in the first argument and an arbitrary positive operator in the second:
+\begin{itemize}
+\item data processing under quantum channels,
+\item $\mathfrak D(\rho\Vert t S)=\mathfrak D(\rho\Vert S)-\log_2 t$ for $t>0$,
+\item $\mathfrak D(\rho\oplus0\Vert S\oplus R)=\mathfrak D(\rho\Vert S)$,
+\item additivity on products of pairs and finiteness for positive definite second arguments.
+\end{itemize}
+These properties hold for $D$ by its formula and data processing \cite{dpi}. They hold also for $D_{\max}(\rho\Vert S)=\log_2\inf\{t:\rho\le t S\}$, directly from operator order and the largest eigenvalue after conjugation by the inverse square root on the support. With $\mathfrak D=D_{\max}$, the induced separable distance is $\log_2 G(\rho)$.
+
+These assumptions imply that $\mathfrak D$ decreases weakly in its second argument for the positive order. For $0\le S\le R$, append to $S$ a one-dimensional block of trace $\tr(R-S)$ and to $\rho$ a zero block. The channel which keeps the first block and prepares $(R-S)/\tr(R-S)$ on seeing the second sends the two arguments to $\rho$ and $R$. Apply data processing, omitting the construction in case of equality.
+
+Let $E_{\mathfrak D}$ be the infimum against separable states. For every bipartite state $\rho$ on arbitrary additional systems we have
+\begin{equation}\label{sandwich}
+ E_{\mathfrak D}(\rho)-\log_2 Z_n(P)
+ \le E_{\mathfrak D}(\alpha_d^{\otimes n}\otimes\rho)
+ \le E_{\mathfrak D}(\rho)-\log_2 h_n .
+\end{equation}
+For the first inequality measure acceptance of all $n$ antisymmetric tests and discard the tested systems, using a flag on failure. The two arguments $\alpha_d^{\otimes n}\otimes\rho$ and a separable $\xi$ map to $\rho\oplus0$ and $Y(\xi)\oplus(1-\tr Y(\xi))$. Apply data processing, Lemma~\ref{condition} and the scaling rule.
+
+To obtain the upper bound we first verify the exact formula without the additional state,
+\begin{equation}\label{bare}
+ E_{\mathfrak D}(\alpha_d^{\otimes n})=-\log_2 h_n .
+\end{equation}
+The binary measurement of $P^{\otimes n}$ gives the lower bound by the scaling and direct sum rules. For equality take a maximizing product state and average it independently at each site over $U\otimes U$. The average is separable. The representation splits into the irreducible symmetric and antisymmetric subspaces, so the resulting state is block diagonal and its all-antisymmetric block is $h_n\alpha_d^{\otimes n}$ \cite{vw,csw}. The direct sum and scaling rules give the upper bound in \eqref{bare}. Taking product comparison states and using additivity of the divergence proves the remaining inequality of \eqref{sandwich}.
+
+Equation \eqref{ren} follows at once. Replace $\rho$ in \eqref{sandwich} by $\rho^{\otimes n}$, divide by $n$ and take the limit. The separable distances are subadditive, so their regularizations exist. Theorem~\ref{unif} gives
+\[
+ E_{\mathfrak D}^{\infty}(\alpha_d\otimes\rho)
+  =\tfrac12\log_2\frac{2d}{d-1}+E_{\mathfrak D}^{\infty}(\rho).
+\]
+This proves \eqref{restrong} and completes the proof of Corollary~\ref{consequences}.
+
+\section{Different dimensions and the odd powers}
+
+The even-length formula also determines some heterogeneous finite problems. For $j=1,\ldots,k$, let $P_j$ be the antisymmetric projector in dimension $d_j$ and $c_j=(d_j-1)/(2d_j)$. Allow repeated dimensions. Then for any nonnegative integers $n_j$,
+\begin{equation}\label{different}
+ h\left(\bigotimes_{j=1}^k P_j^{\otimes n_j}\right)
+ \le\prod_{j=1}^k c_j^{n_j/2}.
+\end{equation}
+Indeed a positive test $T$ satisfies $h(T)\le h_\infty(T)\le Z_\infty(T)$. Apply \eqref{triv} to the powers of the entire displayed product and then use Theorem~\ref{unif} for each dimension. If each distinct dimension greater than two occurs an even number of times, pairing equal dimensions and testing any remaining two-dimensional sites separately attains equality. Repeating any list twice therefore attains equality. In particular the regularized overlap of every fixed list equals the right side of \eqref{different}.
+
+For example, in dimension four the optimal acceptance probability at length $2m$ is $(3/8)^m$ and the maximum output eigenvalue of the corresponding Werner--Holevo channel is $6^{-m}$. The regularized relative entropy of entanglement of $\alpha_4$ is $\tfrac12\log_2(8/3)$ bits. The smallest odd length, in contrast, has acceptance probability $1/2$, strictly below $\sqrt{3/8}$. The regularized estimate alone loses this distinction.
+
+There is an exact finite criterion for the missing odd factor. Let $W$ be the range of $P^{\otimes 2m}$ on the first $2m$ sites and $R$ the orthogonal projection onto $W$. On adjoining a final site write the testers as $\sum_i x_i\otimes\ket i$ and $\sum_j y_j\otimes\ket j$. Contracting the last antisymmetric subspace in its normalized exterior basis gives
+\[
+ h_{2m+1}=\frac12\max_{\sum_i\norm{x_i}^2=\sum_i\norm{y_i}^2=1}
+   \sum_{i<j}\norm{R(x_i\otimes y_j-x_j\otimes y_i)}^2 .
+\]
+Thus the remaining question is exactly whether the sum is at most $c^m$ in general. The even bound controls each bilinear term separately. The issue is the sign and size of the cross terms between reversed pairs. The selection argument allows a polynomial loss on a block before taking a root, which is why it does not resolve this fixed factor.
+
+\section*{Acknowledgment}
+Zirun Nie asked for an independent problem of substance in mathematical physics and for a comparison with the most recent work. Astra, the GPT-6-family assistant in OpenAI Codex, selected the problem while investigating the cost of mixed Werner states, derived the block selection, amplification formula and phase construction, checked the proofs and literature, and wrote the manuscript and verification code. Wang's finite-power results helped identify the distinction between an exact exponential rate and parity-dependent prefactors. The computational checks cover only finite instances. The proof at unbounded lengths is mathematical.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ckr}
+M. Christandl, R. König and R. Renner, \href{https://doi.org/10.1103/PhysRevLett.102.020504}{Postselection technique for quantum channels with applications to quantum cryptography}, \emph{Phys. Rev. Lett.} 102 (2009), 020504. See also \href{https://arxiv.org/abs/0809.3019}{arXiv:0809.3019}.
+\bibitem{csw}
+M. Christandl, N. Schuch and A. Winter, \href{https://doi.org/10.1007/s00220-012-1446-7}{Entanglement of the antisymmetric state}, \emph{Commun. Math. Phys.} 311 (2012), 397--422. See \href{https://arxiv.org/pdf/0910.4151v5\#page=14}{Section~V}.
+\bibitem{mont}
+A. Montanaro, \href{https://doi.org/10.1007/s00220-013-1680-7}{Weak multiplicativity for random quantum channels}, \emph{Commun. Math. Phys.} 319 (2013), 535--555. See \href{https://arxiv.org/pdf/1112.5271\#page=3}{Section~1.1}.
+\bibitem{dpi}
+A. Müller-Hermes and D. Reeb, \href{https://arxiv.org/abs/1512.06117}{Monotonicity of the quantum relative entropy under positive maps}, arXiv:1512.06117 (2015).
+\bibitem{ramsey}
+F. P. Ramsey, \href{https://doi.org/10.1112/plms/s2-30.1.264}{On a problem of formal logic}, \emph{Proc. London Math. Soc.} (2) 30 (1930), 264--286.
+\bibitem{rt}
+R. Rubboli and M. Tomamichel, \href{https://arxiv.org/abs/2211.12804}{New additivity properties of the relative entropy of entanglement and its generalizations}, \emph{Commun. Math. Phys.} 405 (2024), 162.
+\bibitem{steiner}
+M. Steiner, \href{https://doi.org/10.1103/PhysRevA.67.054305}{Generalized robustness of entanglement}, \emph{Phys. Rev. A} 67 (2003), 054305.
+\bibitem{vw}
+K. G. H. Vollbrecht and R. F. Werner, \href{https://doi.org/10.1103/PhysRevA.64.062307}{Entanglement measures under symmetry}, \emph{Phys. Rev. A} 64 (2001), 062307.
+\bibitem{wang3}
+X. Wang, \href{https://github.com/vexpaer/justsomepaper/releases/tag/qutrit-werner-holevo-all-tensor-powers-v1.0.0}{Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm}, preprint, release v1.0.0 (2026).
+\bibitem{wang}
+X. Wang, \href{https://github.com/vexpaer/justsomepaper/tree/werner-holevo-three-copy-all-dimensions-v1.39.0/papers/werner-holevo-three-copy-all-dimensions}{Exact Werner--Holevo tensor-power norms and higher-power bounds}, preprint, release v1.39.0 (2026). See the introduction and the section on odd-to-even transfer.
+\bibitem{wangamp}
+X. Wang, \href{https://github.com/vexpaer/justsomepaper/releases/tag/sharp-separable-amplification-rank-three-v1.1.0}{Sharp tensor amplification of separable overlap through local rank three}, preprint, release v1.1.0 (2026).
+\bibitem{wh}
+R. F. Werner and A. S. Holevo, \href{https://arxiv.org/abs/quant-ph/0203003}{Counterexample to an additivity conjecture for output purity of quantum channels}, \emph{J. Math. Phys.} 43 (2002), 4353--4357.
+\bibitem{zch}
+H. Zhu, L. Chen and M. Hayashi, \href{https://doi.org/10.1088/1367-2630/12/8/083002}{Additivity and non-additivity of multipartite entanglement measures}, \emph{New J. Phys.} 12 (2010), 083002. See \href{https://arxiv.org/pdf/1002.2511\#page=33}{the two-copy formula}.
+\end{thebibliography}
+\end{document}

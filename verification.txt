@@ -1,0 +1,15 @@
+antisymmetric eigenvalue: 2
+exact character sums: 7140
+filtered trace: 65
+first moment: 2
+frame vectors enumerated: 4536
+noncommuting reconstruction: 72
+operator upper bound: 252
+paired tester: 9
+positive majorant: 2
+product upper bound: 324
+residual pairing: 160
+residual positivity: 160
+transpose identity: 160
+two-copy Bell probability: 2
+All finite checks passed. This is not a formal proof.
