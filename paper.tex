@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -29,13 +25,20 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\TT}{\mathsf T}
 \hypersetup{pdftitle={The regularized product overlap of the antisymmetric projector},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The regularized product overlap\\ of the antisymmetric projector\par}
-\vspace{5pt}
-{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-12 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 12 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 The largest product expectation of the antisymmetric projector on $2m$ copies in local dimension $d$ is $((d-1)/(2d))^m$. This gives the regularized maximum output operator norm of the Werner--Holevo channel and the regularized relative entropy of entanglement of the antisymmetric state. We prove that the same exponential rate governs the largest amplification of an arbitrary positive bipartite test, even when the auxiliary dimensions grow without restriction. In particular the regularized relative entropy of entanglement of the antisymmetric state adds to that of any other state. The proof selects a block by finite Ramsey theory, decomposes the testing vectors by postselection, and uses random phases on a complex Hadamard matrix. A general theorem identifies the amplification rate of any positive bipartite operator through the regularized generalized robustness of its local filters.
