@@ -43,7 +43,7 @@
 \noindent\textbf{Abstract.}
 The largest product expectation of the antisymmetric projector on $2m$ copies in local dimension $d$ is $((d-1)/(2d))^m$. This gives the regularized maximum output operator norm of the Werner--Holevo channel and the regularized relative entropy of entanglement of the antisymmetric state. We prove that the same exponential rate governs the largest amplification of an arbitrary positive bipartite test, even when the auxiliary dimensions grow without restriction. In particular the regularized relative entropy of entanglement of the antisymmetric state adds to that of any other state. The proof selects a block by finite Ramsey theory, decomposes the testing vectors by postselection, and uses random phases on a complex Hadamard matrix. A general theorem identifies the amplification rate of any positive bipartite operator through the regularized generalized robustness of its local filters.
 
-\section{A repeated test of antisymmetry}
+\section{Product expectations of tensor powers of the antisymmetric projector}
 
 Alice and Bob separately prepare $n$ systems of dimension $d$. Their two preparations must be independent, but each party may entangle all the systems in that party's laboratory. On each corresponding pair the referee tests for antisymmetry. The probability that every test accepts can be much higher than the product of the one-pair probabilities. We determine its exponential rate and its exact value at every even length.
 
@@ -99,7 +99,7 @@ Theorem~\ref{values} follows immediately. Indeed $h_{2m}\ge c^m$ by pairing, whi
 \end{equation}
 For $d>2$ the two endpoints of this interval differ. Whether the lower endpoint is attained for all odd lengths in all dimensions remains open here.
 
-\subsection{Two consequences}
+\subsection{Consequences for channels and relative entropy}
 
 The Werner--Holevo channel on $d$ by $d$ matrices and the antisymmetric state are
 \[
@@ -364,7 +364,7 @@ Since all entries of $z$ have modulus one and $A$ is diagonal, $\norm{Az}^2=(\tr
 The first inequality uses the Bell-pair test. Taking $b_n=Z_n(P)c^{-n/2}$ now proves \eqref{unifbound}, since the infimum of $Z_n(P)^{1/n}$ is $\sqrt c$.
 \end{proof}
 
-\subsection{Why the phases are chosen in an eigenbasis}
+\subsection{Choice of phases in an eigenbasis}
 
 Suppose $\rho=\sigma=\pr{e_1}$. Replacing the phase construction by $z=\sqrt d\,\operatorname{vec} U$ for Haar unitary $U$ would give
 \[
@@ -478,7 +478,7 @@ There is an exact finite criterion for the missing odd factor. Let $W$ be the ra
 Thus the remaining question is exactly whether the sum is at most $c^m$ in general. The even bound controls each bilinear term separately. The issue is the sign and size of the cross terms between reversed pairs. The selection argument allows a polynomial loss on a block before taking a root, which is why it does not resolve this fixed factor.
 
 \section*{Acknowledgment}
-Zirun Nie asked for an independent problem of substance in mathematical physics and for a comparison with the most recent work. Astra, the GPT-6-family assistant in OpenAI Codex, selected the problem while investigating the cost of mixed Werner states, derived the block selection, amplification formula and phase construction, checked the proofs and literature, and wrote the manuscript and verification code. Wang's finite-power results helped identify the distinction between an exact exponential rate and parity-dependent prefactors. The computational checks cover only finite instances. The proof at unbounded lengths is mathematical.
+I asked for an independent problem of substance in mathematical physics and for a comparison with the most recent work. Astra, an AI assistant from OpenAI, selected the problem while investigating the cost of mixed Werner states, derived the block selection, amplification formula and phase construction, checked the proofs and literature, and wrote the manuscript and verification code. Wang's finite-power results helped identify the distinction between an exact exponential rate and parity-dependent prefactors. The computational checks cover only finite instances. The proof at unbounded lengths is mathematical. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright

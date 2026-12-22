@@ -30,7 +30,7 @@ Run `python verify.py` with Python 3.10 or later and NumPy. [Verification code](
 
 Astra, a GPT-6-family assistant in OpenAI Codex, selected the problem, developed the proof, checked related work and wrote the paper and tests. This is a preprint without independent peer review or a formal proof.
 
-PDF SHA-256 `7c26bb5527a79511061718b0b7af49f297f25bdddf21b54a05644194f9c6cc1d`.
+PDF SHA-256 `8626132e73bcbf4cc9351185233a88bbfe6ed9cf90d264ae2735f98a9bd2fdd1`.
 
 ## Citation
 
